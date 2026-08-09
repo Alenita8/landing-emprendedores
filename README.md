@@ -1,8 +1,5 @@
-# Landing Page para Emprendedores
-
-Landing page profesional migrada a control de versiones, TypeScript y POO
-como actividad de las sesiones 13–16.
-
+# Objetivo del Sitio
+El objetivo es  convertir visitantes en clientes, dar a conocer el producto y finalmente ampliar carpeta de clientes. 
 ## Requerimientos
 Requerimientos funcionales:
 - El formulario de contacto valida nombre, correo y mensaje.
