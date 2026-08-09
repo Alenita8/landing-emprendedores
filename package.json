@@ -21,8 +21,9 @@
   },
   "homepage": "https://github.com",
   "devDependencies": {
+    "sass": "^1.102.0",
     "typescript": "^7.0.2",
-    "vite": "^8.1.5"
+    "vite": "^8.2.1"
   },
   "dependencies": {
     "detect-libc": "^2.1.2",
