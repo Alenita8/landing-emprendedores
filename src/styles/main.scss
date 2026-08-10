@@ -1,210 +1,375 @@
-@import 'variables';
-@import 'mixins';
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO (Extraídas de tu imagen 🎨)
+   ========================================================================== */
+$color-marron: #4a1c0c;        // El marrón oscuro de tu header
+$color-amarillo: #ffb703;      // El amarillo/dorado intenso de tu fondo
+$color-oscuro: #23120b;        // Un marrón casi negro para textos legibles
+$color-claro: #ffffff;         // Blanco para textos sobre fondo oscuro
+$color-gris-fondo: #fcf8f2;    // Un blanco crema suave para alternar secciones
+$fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-body {
+/* ==========================================================================
+   2. ESTILOS GENERALES Y RESET
+   ========================================================================== */
+* {
     margin: 0;
-    font-family: $fuente-principal;
-    background-color: $color-claro;
-    color: $color-oscuro;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
 
+body {
+    font-family: $fuente-principal;
+    line-height: 1.6;
+    color: $color-oscuro;
+    background-color: $color-claro;
+}
+
+/* ==========================================================================
+   3. HEADER & NAVEGACIÓN (.header)
+   ========================================================================== */
 .header {
-    
+    background-color: $color-marron;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2rem;
-    background-color: $color-secundario;
-    color: white;
+    padding: 1.2rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: $color-claro;
+    }
+
+    .titulo {
+        font-size: 1.6rem;
+        color: $color-claro;
+        font-weight: bold;
+        text-align: center;
+        flex-grow: 1;
+        margin: 0 20px;
+        
+        @media (max-width: 768px) {
+            font-size: 1.1rem;
+        }
+    }
 
     .nav__toggle {
         background: none;
         border: none;
-        color: white;
         font-size: 2rem;
+        color: $color-claro;
         cursor: pointer;
     }
 
+    /* Ocultamos el menú por defecto para que responda al botón de hamburguesa */
     .nav__menu {
-        display: none;
+        display: none; 
         
-        &.activo {
-            @include flex-columna;
-            position: absolute;
-            top: 60px;
-            right: 20px;
-            background-color: $color-secundario;
-            padding: 1rem;
-        }
-
         a {
-            color: white;
+            color: $color-claro;
             text-decoration: none;
-            padding: 0.5rem 0;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: $color-amarillo;
+            }
         }
     }
 }
 
+/* ==========================================================================
+   4. SECCIÓN HERO (.hero)
+   ========================================================================== */
 .hero {
-    @include flex-columna;
-    @include flex-centro;
-    height: 60vh;
-    text-align: center;
-    background-color: $color-primario;
-    color: $color-secundario;
-}
-
-// 1. Variables de colores de marca
-$colores-redes: (
-  'facebook': #1877f2,
-  'instagram': #e1306c,
-);
-
-// 2. Estilos del Footer
-.footer {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  padding: 2rem;
-  text-align: center;
-
-  p {
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-  }
-
-  // Contenedor de redes sociales
-  .redes-sociales {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    background-color: $color-amarillo;
+    height: 75vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    gap: 1.5rem; // Espaciado entre iconos
-
-    li {
-      display: inline-block;
-    }
-  }
-
-  // Enlaces de las redes
-  .social-link {
-    text-decoration: none;
-    color: #aaaaaa;
-    font-weight: bold;
-    transition: color 0.3s ease;
-
-    // Bucle Sass para asignar colores en hover automáticamente
-    @each $red, $color in $colores-redes {
-      &.#{$red}:hover {
-        color: $color;
-      }
-    }
-  }
-}
-
-.menu-section {
-    padding: 4rem 2rem;
-    background-color: $color-claro;
+    align-items: center;
     text-align: center;
+    color: $color-oscuro;
+    padding: 0 20px;
 
-    h2 {
-        color: $color-secundario;
-        font-size: 2.5rem;
-        margin-bottom: 2rem;
+    /* Tu HTML tiene un h1 con clase oculto, si quieres que se vea usa esto: */
+    h1.oculto {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: $color-marron;
+
+        @media (max-width: 768px) {
+            font-size: 2.2rem;
+        }
+    }
+
+    .subtitulo {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .descripcion {
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin-bottom: 40px;
+        font-weight: 500;
+    }
+
+    .scroll-indicador {
+        font-size: 1.8rem;
+        font-weight: bold;
+        animation: bounce 2s infinite;
+        color: $color-marron;
     }
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
 }
 
-.card {
-    background-color: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
+/* ==========================================================================
+   5. SECCIÓN HISTORIA / FUNDADOR (.seccion-fundador)
+   ========================================================================== */
+.seccion-fundador {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 5%;
+    background-color: $color-claro;
 
-    &:hover {
-        transform: translateY(-5px);
+    @media (max-width: 768px) {
+        text-align: center;
+        padding: 40px 20px;
     }
 
-    &__img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover; /* Evita que la foto de las pupusas se deforme */
+    .foto-fundador {
+        flex: 1 1 400px;
+        
+        img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
     }
 
-    &__content {
-        padding: 1.5rem;
-        text-align: left;
+    .texto-historia {
+        flex: 1 1 400px;
 
         h3 {
-            margin: 0 0 0.5rem 0;
-            color: $color-secundario;
+            font-size: 2rem;
+            color: $color-marron;
+            margin-bottom: 20px;
+            font-weight: 700;
         }
 
         p {
-            font-size: 0.95rem;
+            font-size: 1.1rem;
+            text-align: justify;
             color: #555;
-            margin-bottom: 1rem;
-            line-height: 1.4;
+            
+            @media (max-width: 768px) {
+                text-align: center;
+            }
+        }
+    }
+}
+
+/* ==========================================================================
+   6. SECCIÓN MENÚ Y TARJETAS (.menu-section)
+   ========================================================================== */
+.menu-section {
+    background-color: $color-gris-fondo;
+    padding: 80px 5%;
+    text-align: center;
+
+    .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    /* Como tus tarjetas tienen la clase oculto en HTML, forzamos que se muestren */
+    .card {
+        display: block !important; 
+        background-color: $color-claro;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        width: 300px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(74, 28, 12, 0.15);
+        }
+
+        &__img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        &__content {
+            padding: 25px;
+            text-align: left;
+
+            h3 {
+                margin-bottom: 12px;
+                color: $color-marron;
+                font-size: 1.3rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+                color: #666;
+                margin-bottom: 20px;
+                height: 45px;
+                overflow: hidden;
+            }
+        }
+
+        &__price {
+            font-weight: bold;
+            color: $color-marron;
+            font-size: 1.2rem;
+            background-color: rgba($color-amarillo, 0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+    }
+}
+
+/* ==========================================================================
+   7. SECCIÓN CONTACTO / FORMULARIO (.bg-alt)
+   ========================================================================== */
+.bg-alt {
+    background-color: $color-claro;
+    padding: 80px 5%;
+
+    .container {
+        max-width: 550px;
+        margin: 0 auto;
+        text-align: center;
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 35px;
+            color: $color-marron;
         }
     }
 
-    &__price {
-        display: inline-block;
-        font-weight: bold;
-        color: white;
-        background-color: $color-primario;
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        font-size: 0.9rem;
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        input, select {
+            padding: 14px 18px;
+            border: 2px solid #e2e2e2;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            background-color: #fafafa;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+
+            &:focus {
+                border-color: $color-marron;
+                background-color: $color-claro;
+            }
+        }
+
+        button {
+            background-color: $color-marron;
+            color: $color-claro;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+
+            &:hover {
+                background-color: lighten($color-marron, 8%);
+            }
+        }
+    }
+
+    #guardar {
+        background-color: transparent;
+        color: $color-marron;
+        border: 2px solid $color-marron;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 25px;
+        width: 100%;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: $color-marron;
+            color: $color-claro;
+        }
     }
 }
-// src/styles/main.scss
 
-// Variables: define una sola vez, usa en todo el sitio
-$color-primario: #065A82;
-$color-acento: #F2A65A;
-$color-texto: #2B3A45;
-$espaciado: 1rem;
-$radio: 8px;
+/* ==========================================================================
+   8. PIE DE PÁGINA (.footer)
+   ========================================================================== */
+.footer {
+    background-color: $color-marron;
+    color: $color-claro;
+    text-align: center;
+    padding: 50px 5%;
+    border-top: 4px solid $color-amarillo;
 
-// Estilos base
-body {
-  font-family: system-ui, sans-serif;
-  color: $color-texto;
-  margin: 0;
-}
+    p {
+        margin-bottom: 25px;
+        font-size: 1rem;
+        opacity: 0.9;
+    }
 
-// Anidamiento: el botón y su estado hover juntos
-.cta {
-  background: $color-primario;
-  color: white;
-  padding: $espaciado ($espaciado * 2);
-  border-radius: $radio;
-  border: none;
-  cursor: pointer;
+    .redes-sociales {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
 
-  &:hover {
-    background: darken($color-primario, 10%);
-  }
-}
+        a {
+            color: $color-marron;
+            text-decoration: none;
+            background-color: $color-amarillo;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: transform 0.2s ease, background-color 0.3s ease;
 
-// Estilos por sección
-.hero {
-  padding: ($espaciado * 4) $espaciado;
-  text-align: center;
-}
-
-.beneficios {
-  display: grid;
-  gap: $espaciado;
-  padding: ($espaciado * 2) $espaciado;
+            &:hover {
+                transform: scale(1.05);
+                background-color: $color-claro;
+            }
+        }
+    }
 }

@@ -1,174 +1,435 @@
-body {
-  margin: 0;
-  font-family: "Arial", sans-serif;
-  background-color: #f8f9fa;
-  color: #212529;
+/* ==========================================================================
+   1. ESTILOS GENERALES Y CONFIGURACIÓN DE COLORES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #23120b; /* Marrón oscuro para textos */
+    background-color: #ffffff;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVEGACIÓN (.header)
+   ========================================================================== */
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: #602410;
-  color: white;
+    background-color: #4a1c0c; /* Marrón de tu cabecera */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+.header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.header .titulo {
+    font-size: 1.6rem;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    flex-grow: 1;
+    margin: 0 20px;
+}
+
+/* ==========================================================================
+   1. ESTILOS BASE PARA ESCRITORIO (Fuera de las Media Queries)
+   ========================================================================== */
 .header .nav__toggle {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2rem;
-  cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #ffffff;
+    cursor: pointer;
+    display: none; /* Oculto en computadoras por defecto */
 }
+
 .header .nav__menu {
-  display: none;
+    display: flex; /* Visible de forma horizontal en PC */
 }
-.header .nav__menu.activo {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 60px;
-  right: 20px;
-  background-color: #602410;
-  padding: 1rem;
-}
+
 .header .nav__menu a {
-  color: white;
-  text-decoration: none;
-  padding: 0.5rem 0;
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
+.header .nav__menu a:hover {
+    color: #ffb703; /* Resaltado amarillo al pasar el mouse */
+}
+
+
+/* ==========================================================================
+   2. CONFIGURACIÓN EXCLUSIVA PARA MÓVILES (Dentro de la Media Query)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .header {
+        position: relative !important;
+    }
+
+    /* Manda el botón a la derecha y al frente de la barra en celulares */
+    .header .nav__toggle {
+        display: block !important;
+        position: absolute !important;
+        right: 5%; 
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1001 !important; 
+    }
+
+    /* Transforma el menú en una lista vertical oculta desplegable */
+    .header .nav__menu {
+        display: none; /* Se oculta por defecto en móviles */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #4a1c0c;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+    }
+
+    /* Conexión con tu JS: Al dar clic, pasa a ser visible */
+    .header .nav__menu.activo {
+        display: flex !important;
+    }
+
+    /* Estilos de los enlaces de sección verticales */
+    .header .nav__menu a {
+        margin: 12px 0 !important;
+        text-align: center;
+        display: block;
+        font-size: 1.2rem;
+        margin-left: 0 !important; /* Resetea el margen de PC */
+    }
+}
+
+
+/* ==========================================================================
+   3. SECCIÓN HERO (.hero)
+   ========================================================================== */
 .hero {
-  display: flex;
-  flex-direction: column;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 60vh;
-  text-align: center;
-  background-color: #ffb703;
-  color: #602410;
+    background-color: #ffb703; /* El amarillo exacto de tu fondo */
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #23120b;
+    padding: 0 20px;
 }
 
-.footer {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  padding: 2rem;
-  text-align: center;
-}
-.footer p {
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
-}
-.footer .redes-sociales {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-}
-.footer .redes-sociales li {
-  display: inline-block;
-}
-.footer .social-link {
-  text-decoration: none;
-  color: #aaaaaa;
-  font-weight: bold;
-  transition: color 0.3s ease;
-}
-.footer .social-link.facebook:hover {
-  color: #1877f2;
-}
-.footer .social-link.instagram:hover {
-  color: #e1306c;
+/* Tu HTML usa la clase oculto en el h1 principal, aquí lo hacemos visible */
+.hero h1.oculto {
+    display: block !important;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #4a1c0c;
 }
 
+.hero .subtitulo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero .descripcion {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.hero .scroll-indicador {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4a1c0c;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ==========================================================================
+   4. SECCIÓN HISTORIA / FUNDADOR (.seccion-fundador)
+   ========================================================================== */
+.seccion-fundador {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 5%;
+    background-color: #ffffff;
+}
+
+.seccion-fundador .foto-fundador {
+    flex: 1 1 400px;
+}
+
+.seccion-fundador .foto-fundador img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.seccion-fundador .texto-historia {
+    flex: 1 1 400px;
+}
+
+.seccion-fundador .texto-historia h3 {
+    font-size: 2rem;
+    color: #4a1c0c;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.seccion-fundador .texto-historia p {
+    font-size: 1.1rem;
+    text-align: justify;
+    color: #555555;
+}
+
+/* ==========================================================================
+   5. SECCIÓN MENÚ Y TARJETAS (.menu-section)
+   ========================================================================== */
 .menu-section {
-  padding: 4rem 2rem;
-  background-color: #f8f9fa;
-  text-align: center;
-}
-.menu-section h2 {
-  color: #602410;
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
+    background-color: #fcf8f2; /* Fondo crema suave alterno */
+    padding: 80px 5%;
+    text-align: center;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+.menu-section .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
 }
 
-.card {
-  background-color: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-}
-.card:hover {
-  transform: translateY(-5px);
-}
-.card__img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover; /* Evita que la foto de las pupusas se deforme */
-}
-.card__content {
-  padding: 1.5rem;
-  text-align: left;
-}
-.card__content h3 {
-  margin: 0 0 0.5rem 0;
-  color: #602410;
-}
-.card__content p {
-  font-size: 0.95rem;
-  color: #555;
-  margin-bottom: 1rem;
-  line-height: 1.4;
-}
-.card__price {
-  display: inline-block;
-  font-weight: bold;
-  color: white;
-  background-color: #ffb703;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
+/* Forzamos que se muestren las tarjetas que en tu HTML tienen la clase 'oculto' */
+.menu-section .card {
+    display: block !important; 
+    background-color: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-body {
-  font-family: system-ui, sans-serif;
-  color: #2B3A45;
-  margin: 0;
+.menu-section .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(74, 28, 12, 0.15);
 }
 
-.cta {
-  background: #065A82;
-  color: white;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-}
-.cta:hover {
-  background: rgb(1.4705882353%, 22.0588235294%, 31.862745098%);
+.menu-section .card__img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
 }
 
-.hero {
-  padding: 4rem 1rem;
-  text-align: center;
+.menu-section .card__content {
+    padding: 25px;
+    text-align: left;
 }
 
-.beneficios {
-  display: grid;
-  gap: 1rem;
-  padding: 2rem 1rem;
+.menu-section .card__content h3 {
+    margin-bottom: 12px;
+    color: #4a1c0c;
+    font-size: 1.3rem;
 }
 
-/*# sourceMappingURL=main.css.map */
+.menu-section .card__content p {
+    font-size: 0.95rem;
+    color: #666666;
+    margin-bottom: 20px;
+    height: 45px;
+    overflow: hidden;
+}
+
+.menu-section .card__price {
+    font-weight: bold;
+    color: #4a1c0c;
+    font-size: 1.2rem;
+    background-color: rgba(255, 183, 3, 0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   6. SECCIÓN CONTACTO / FORMULARIO (.bg-alt)
+   ========================================================================== */
+.bg-alt {
+    background-color: #ffffff;
+    padding: 80px 5%;
+}
+
+.bg-alt .container {
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.bg-alt .container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+    color: #4a1c0c;
+}
+
+.bg-alt .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.bg-alt .contact-form input, 
+.bg-alt .contact-form select {
+    padding: 14px 18px;
+    border: 2px solid #e2e2e2;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    background-color: #fafafa;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.bg-alt .contact-form input:focus, 
+.bg-alt .contact-form select:focus {
+    border-color: #4a1c0c;
+    background-color: #ffffff;
+}
+
+.bg-alt .contact-form button {
+    background-color: #4a1c0c;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.bg-alt .contact-form button:hover {
+    background-color: #632510;
+}
+
+.bg-alt #guardar {
+    background-color: transparent;
+    color: #4a1c0c;
+    border: 2px solid #4a1c0c;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 25px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.bg-alt #guardar:hover {
+    background-color: #4a1c0c;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   7. PIE DE PÁGINA (.footer)
+   ========================================================================== */
+.footer {
+    background-color: #4a1c0c;
+    color: #ffffff;
+    text-align: center;
+    padding: 50px 5%;
+    border-top: 4px solid #ffb703;
+}
+
+.footer p {
+    margin-bottom: 25px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.footer .redes-sociales {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer .redes-sociales a {
+    color: #4a1c0c;
+    text-decoration: none;
+    background-color: #ffb703;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.footer .redes-sociales a:hover {
+    transform: scale(1.05);
+    background-color: #ffffff;
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (Responsivo Móvil)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .header {
+        position: relative !important;
+    }
+    
+    .hero h1.oculto {
+        font-size: 2.2rem;
+    }
+
+    .seccion-fundador {
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .seccion-fundador .texto-historia p {
+        text-align: center;
+    }
+}
+@media (min-width: 1024px) {
+  .beneficios {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero {
+    padding: 6rem 2rem;
+  }
+}
+
+
