@@ -1,566 +1,348 @@
+@charset "UTF-8";
 /* ==========================================================================
-   1. ESTILOS GENERALES Y CONFIGURACIÓN DE COLORES
+   1. VARIABLES DE DISEÑO (Extraídas de tu imagen 🎨)
+   ========================================================================== */
+/* ==========================================================================
+   2. ESTILOS GENERALES Y RESET
    ========================================================================== */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #23120b; /* Marrón oscuro para textos */
-    background-color: #ffffff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #23120b;
+  background-color: #ffffff;
 }
 
 /* ==========================================================================
-   2. HEADER & NAVEGACIÓN (.header)
+   3. HEADER & NAVEGACIÓN (.header)
    ========================================================================== */
 .header {
-    background-color: #4a1c0c; /* Marrón de tu cabecera */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 5%;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: #4a1c0c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
-
 .header .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
 }
-
 .header .titulo {
-    font-size: 1.6rem;
-    color: #ffffff;
-    font-weight: bold;
-    text-align: center;
-    flex-grow: 1;
-    margin: 0 20px;
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  flex-grow: 1;
+  margin: 0 20px;
 }
-
-/* ==========================================================================
-   1. ESTILOS BASE PARA ESCRITORIO (Fuera de las Media Queries)
-   ========================================================================== */
-.header .nav__toggle {
-    background: none;
-    border: none;
-    font-size: 2rem;
-    color: #ffffff;
-    cursor: pointer;
-    display: none; /* Oculto en computadoras por defecto */
-}
-
-.header .nav__menu {
-    display: flex; /* Visible de forma horizontal en PC */
-}
-
-.header .nav__menu a {
-    color: #ffffff;
-    text-decoration: none;
-    margin-left: 20px;
-    font-weight: 600;
-    transition: color 0.3s ease;
-}
-
-.header .nav__menu a:hover {
-    color: #ffb703; /* Resaltado amarillo al pasar el mouse */
-}
-
-
-/* ==========================================================================
-   2. CONFIGURACIÓN EXCLUSIVA PARA MÓVILES (Dentro de la Media Query)
-   ========================================================================== */
 @media (max-width: 768px) {
-    .header {
-        position: relative !important;
-    }
-
-    /* Manda el botón a la derecha y al frente de la barra en celulares */
-    .header .nav__toggle {
-        display: block !important;
-        position: absolute !important;
-        right: 5%; 
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 1001 !important; 
-    }
-
-    /* Transforma el menú en una lista vertical oculta desplegable */
-    .header .nav__menu {
-        display: none; /* Se oculta por defecto en móviles */
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: #4a1c0c;
-        padding: 20px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-        z-index: 1000;
-    }
-
-    /* Conexión con tu JS: Al dar clic, pasa a ser visible */
-    .header .nav__menu.activo {
-        display: flex !important;
-    }
-
-    /* Estilos de los enlaces de sección verticales */
-    .header .nav__menu a {
-        margin: 12px 0 !important;
-        text-align: center;
-        display: block;
-        font-size: 1.2rem;
-        margin-left: 0 !important; /* Resetea el margen de PC */
-    }
+  .header .titulo {
+    font-size: 1.1rem;
+  }
+}
+.header .nav__toggle {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #ffffff;
+  cursor: pointer;
+}
+.header {
+  /* Ocultamos el menú por defecto para que responda al botón de hamburguesa */
+}
+.header .nav__menu {
+  display: none;
+}
+.header .nav__menu a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.header .nav__menu a:hover {
+  color: #ffb703;
 }
 
-
 /* ==========================================================================
-   3. SECCIÓN HERO (.hero)
+   4. SECCIÓN HERO (.hero)
    ========================================================================== */
 .hero {
-    background-color: #ffb703; /* El amarillo exacto de tu fondo */
-    height: 75vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #23120b;
-    padding: 0 20px;
+  background-color: #ffb703;
+  height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #23120b;
+  padding: 0 20px;
+  /* Tu HTML tiene un h1 con clase oculto, si quieres que se vea usa esto: */
 }
-
-/* Tu HTML usa la clase oculto en el h1 principal, aquí lo hacemos visible */
 .hero h1.oculto {
-    display: block !important;
-    font-size: 3rem;
-    font-weight: 800;
-    margin-bottom: 20px;
-    color: #4a1c0c;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #4a1c0c;
 }
-
+@media (max-width: 768px) {
+  .hero h1.oculto {
+    font-size: 2.2rem;
+  }
+}
 .hero .subtitulo {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 25px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 25px;
 }
-
 .hero .descripcion {
-    font-size: 1.1rem;
-    max-width: 700px;
-    margin-bottom: 40px;
-    font-weight: 500;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin-bottom: 40px;
+  font-weight: 500;
 }
-
 .hero .scroll-indicador {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #4a1c0c;
-    animation: bounce 2s infinite;
+  font-size: 1.8rem;
+  font-weight: bold;
+  animation: bounce 2s infinite;
+  color: #4a1c0c;
 }
 
 @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-10px); }
-    60% { transform: translateY(-5px); }
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
 }
-
 /* ==========================================================================
-   4. SECCIÓN HISTORIA / FUNDADOR (.seccion-fundador)
+   5. SECCIÓN HISTORIA / FUNDADOR (.seccion-fundador)
    ========================================================================== */
 .seccion-fundador {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 40px;
-    padding: 80px 5%;
-    background-color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 5%;
+  background-color: #ffffff;
 }
-
+@media (max-width: 768px) {
+  .seccion-fundador {
+    text-align: center;
+    padding: 40px 20px;
+  }
+}
 .seccion-fundador .foto-fundador {
-    flex: 1 1 400px;
+  flex: 1 1 400px;
 }
-
 .seccion-fundador .foto-fundador img {
-    width: 100%;
-    max-height: 450px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
-
 .seccion-fundador .texto-historia {
-    flex: 1 1 400px;
+  flex: 1 1 400px;
 }
-
 .seccion-fundador .texto-historia h3 {
-    font-size: 2rem;
-    color: #4a1c0c;
-    margin-bottom: 20px;
-    font-weight: 700;
+  font-size: 2rem;
+  color: #4a1c0c;
+  margin-bottom: 20px;
+  font-weight: 700;
 }
-
 .seccion-fundador .texto-historia p {
-    font-size: 1.1rem;
-    text-align: justify;
-    color: #555555;
+  font-size: 1.1rem;
+  text-align: justify;
+  color: #555;
+}
+@media (max-width: 768px) {
+  .seccion-fundador .texto-historia p {
+    text-align: center;
+  }
 }
 
 /* ==========================================================================
-   5. SECCIÓN MENÚ Y TARJETAS (.menu-section)
+   6. SECCIÓN MENÚ Y TARJETAS (.menu-section)
    ========================================================================== */
 .menu-section {
-    background-color: #fcf8f2; /* Fondo crema suave alterno */
-    padding: 80px 5%;
-    text-align: center;
-}
-
-.menu-section .cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 40px;
-}
-
-/* Forzamos que se muestren las tarjetas que en tu HTML tienen la clase 'oculto' */
-.menu-section .card {
-    display: block !important; 
-    background-color: #ffffff;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-    width: 300px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.menu-section .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(74, 28, 12, 0.15);
-}
-
-.menu-section .card__img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-
-.menu-section .card__content {
-    padding: 25px;
-    text-align: left;
-}
-
-.menu-section .card__content h3 {
-    margin-bottom: 12px;
-    color: #4a1c0c;
-    font-size: 1.3rem;
-}
-
-.menu-section .card__content p {
-    font-size: 0.95rem;
-    color: #666666;
-    margin-bottom: 20px;
-    height: 45px;
-    overflow: hidden;
-}
-
-.menu-section .card__price {
-    font-weight: bold;
-    color: #4a1c0c;
-    font-size: 1.2rem;
-    background-color: rgba(255, 183, 3, 0.2);
-    padding: 4px 10px;
-    border-radius: 6px;
-}
-
-/* ==========================================================================
-   6. SECCIÓN CONTACTO / FORMULARIO (.bg-alt)
-   ========================================================================== */
-.bg-alt {
-    background-color: #ffffff;
-    padding: 80px 5%;
-}
-
-.bg-alt .container {
-    max-width: 550px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.bg-alt .container h2 {
-    font-size: 2.2rem;
-    margin-bottom: 35px;
-    color: #4a1c0c;
-}
-
-.bg-alt .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.bg-alt .contact-form input, 
-.bg-alt .contact-form select {
-    padding: 14px 18px;
-    border: 2px solid #e2e2e2;
-    border-radius: 8px;
-    font-size: 1rem;
-    outline: none;
-    background-color: #fafafa;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.bg-alt .contact-form input:focus, 
-.bg-alt .contact-form select:focus {
-    border-color: #4a1c0c;
-    background-color: #ffffff;
-}
-
-.bg-alt .contact-form button {
-    background-color: #4a1c0c;
-    color: #ffffff;
-    border: none;
-    padding: 15px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.bg-alt .contact-form button:hover {
-    background-color: #632510;
-}
-
-.bg-alt #guardar {
-    background-color: transparent;
-    color: #4a1c0c;
-    border: 2px solid #4a1c0c;
-    padding: 12px;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 25px;
-    width: 100%;
-    transition: all 0.3s ease;
-}
-
-.bg-alt #guardar:hover {
-    background-color: #4a1c0c;
-    color: #ffffff;
-}
-
-/* ==========================================================================
-   7. PIE DE PÁGINA (.footer)
-   ========================================================================== */
-.footer {
-    background-color: #4a1c0c;
-    color: #ffffff;
-    text-align: center;
-    padding: 50px 5%;
-    border-top: 4px solid #ffb703;
-}
-
-.footer p {
-    margin-bottom: 25px;
-    font-size: 1rem;
-    opacity: 0.9;
-}
-
-.footer .redes-sociales {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.footer .redes-sociales a {
-    color: #4a1c0c;
-    text-decoration: none;
-    background-color: #ffb703;
-    padding: 10px 22px;
-    border-radius: 25px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    transition: transform 0.2s ease, background-color 0.3s ease;
-}
-
-.footer .redes-sociales a:hover {
-    transform: scale(1.05);
-    background-color: #ffffff;
-}
-
-/* ==========================================================================
-   8. MEDIA QUERIES (Responsivo Móvil)
-   ========================================================================== */
-@media (max-width: 768px) {
-    .header {
-        position: relative !important;
-    }
-    
-    .hero h1.oculto {
-        font-size: 2.2rem;
-    }
-
-    .seccion-fundador {
-        text-align: center;
-        padding: 40px 20px;
-    }
-
-    .seccion-fundador .texto-historia p {
-        text-align: center;
-    }
-}
-@media (min-width: 1024px) {
-  .beneficios {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .hero {
-    padding: 6rem 2rem;
-  }
-}
-
-/* --- Caja de Información/Advertencia de Pupusas --- */
-.warning-box {
-  background-color: #fff9e6; /* Fondo amarillo pastel muy suave que abre el apetito */
-  border: 2px solid #ffcc00; /* Borde dorado brillante como tus botones */
-  border-top: 8px solid #703311; /* Detalle superior grueso en café oscuro para darle seriedad y estilo */
-  padding: 22px;
-  margin: 30px auto; /* Centra la caja y le da espacio arriba y abajo */
-  max-width: 1100px; /* Evita que la caja se estire demasiado a los lados */
-  border-radius: 8px; /* Bordes suavemente redondeados */
-  box-shadow: 0 4px 8px rgba(112, 51, 17, 0.08); /* Sombra sutil usando tu tono café */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia y legible */
-}
-
-/* --- Estilo para el texto interno --- */
-.warning-box p {
-  color: #3d1b08; /* Texto café oscuro, mucho más amigable que el negro puro */
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px; /* Separa el emoji del texto de forma ordenada */
-}
-
-/* --- Resaltado de palabras clave --- */
-.warning-box strong {
-  color: #703311; /* Resalta tus títulos con el café de tu marca */
-  font-size: 1.2rem;
-}
-
-/* ============================================================
-   📌 1. DEFINICIÓN DE LAS ANIMACIONES (@keyframes)
-   ============================================================ */
-
-/* Efecto para que los textos aparezcan subiendo suavemente */
-@keyframes aparecerSubiendo {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Efecto de rebote infinito para la flecha de scroll */
-@keyframes rebotarFlecha {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-}
-
-/* ============================================================
-   🚀 2. APLICACIÓN ESCALONADA A TUS CLASES EXISTENTES
-   ============================================================ */
-
-/* Tu título principal */
-.hero .oculto {
-  animation: aparecerSubiendo 0.8s ease-out forwards;
-}
-
-/* Tu subtítulo (aparece con 0.3 segundos de retraso) */
-.hero .subtitulo {
-  opacity: 0; /* Evita que parpadee antes de iniciar */
-  animation: aparecerSubiendo 0.8s ease-out 0.3s forwards;
-}
-
-/* Tu descripción (aparece con 0.6 segundos de retraso) */
-.hero .descripcion {
-  opacity: 0; /* Evita que parpadee antes de iniciar */
-  animation: aparecerSubiendo 0.8s ease-out 0.6s forwards;
-}
-
-/* Tu indicador de flecha (aparece al final y se queda rebotando) */
-.hero .scroll-indicador {
-  opacity: 0;
-  /* Aplica dos animaciones: una para aparecer y otra infinita para rebotar */
-  animation: 
-    aparecerSubiendo 0.8s ease-out 0.9s forwards,
-    rebotarFlecha 1.5s ease-in-out 1.7s infinite;
-}
-.seccion-testimonios {
-  padding: 50px 20px;
-  background-color: #fffaf0; /* Fondo crema */
+  background-color: #fcf8f2;
+  padding: 80px 5%;
   text-align: center;
 }
-
-.seccion-testimonios h2 {
-  color: #703311; /* Tu café de marca */
-  margin-bottom: 30px;
-}
-
-.bloque-testimonios {
+.menu-section .cards {
   display: flex;
-  gap: 20px;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
 }
-
-.tarjeta-testimonio {
-  background: white;
-  border-top: 5px solid #ffcc00; /* Detalle amarillo */
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  max-width: 350px;
+.menu-section {
+  /* Como tus tarjetas tienen la clase oculto en HTML, forzamos que se muestren */
+}
+.menu-section .card {
+  display: block !important;
+  background-color: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.menu-section .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(74, 28, 12, 0.15);
+}
+.menu-section .card__img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.menu-section .card__content {
+  padding: 25px;
   text-align: left;
 }
-
-.testimonio-texto {
-  font-style: italic;
-  color: #555;
-  margin-bottom: 15px;
+.menu-section .card__content h3 {
+  margin-bottom: 12px;
+  color: #4a1c0c;
+  font-size: 1.3rem;
+}
+.menu-section .card__content p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 20px;
+  height: 45px;
+  overflow: hidden;
+}
+.menu-section .card__price {
+  font-weight: bold;
+  color: #4a1c0c;
+  font-size: 1.2rem;
+  background-color: rgba(255, 183, 3, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
 }
 
-.testimonio-autor {
-  color: #703311;
-  margin: 0;
+/* ==========================================================================
+   7. SECCIÓN CONTACTO / FORMULARIO (.bg-alt)
+   ========================================================================== */
+.bg-alt {
+  background-color: #ffffff;
+  padding: 80px 5%;
+}
+.bg-alt .container {
+  max-width: 550px;
+  margin: 0 auto;
+  text-align: center;
+}
+.bg-alt .container h2 {
+  font-size: 2.2rem;
+  margin-bottom: 35px;
+  color: #4a1c0c;
+}
+.bg-alt .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.bg-alt .contact-form input, .bg-alt .contact-form select {
+  padding: 14px 18px;
+  border: 2px solid #e2e2e2;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  background-color: #fafafa;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.bg-alt .contact-form input:focus, .bg-alt .contact-form select:focus {
+  border-color: #4a1c0c;
+  background-color: #ffffff;
+}
+.bg-alt .contact-form button {
+  background-color: #4a1c0c;
+  color: #ffffff;
+  border: none;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.bg-alt .contact-form button:hover {
+  background-color: rgb(40.4654810762%, 15.3112631099%, 6.5619699042%);
+}
+.bg-alt #guardar {
+  background-color: transparent;
+  color: #4a1c0c;
+  border: 2px solid #4a1c0c;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 25px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+.bg-alt #guardar:hover {
+  background-color: #4a1c0c;
+  color: #ffffff;
 }
 
-.testimonio-empresa {
-  font-size: 0.85rem;
-  color: #888;
+/* ==========================================================================
+   8. PIE DE PÁGINA (.footer)
+   ========================================================================== */
+.footer {
+  background-color: #4a1c0c;
+  color: #ffffff;
+  text-align: center;
+  padding: 50px 5%;
+  border-top: 4px solid #ffb703;
+}
+.footer p {
+  margin-bottom: 25px;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+.footer .redes-sociales {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.footer .redes-sociales a {
+  color: #4a1c0c;
+  text-decoration: none;
+  background-color: #ffb703;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+.footer .redes-sociales a:hover {
+  transform: scale(1.05);
+  background-color: #ffffff;
 }
 
-
-
-
+/*# sourceMappingURL=main.css.map */
