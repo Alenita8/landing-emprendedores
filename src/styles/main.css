@@ -432,4 +432,92 @@ body {
   }
 }
 
+/* --- Caja de Información/Advertencia de Pupusas --- */
+.warning-box {
+  background-color: #fff9e6; /* Fondo amarillo pastel muy suave que abre el apetito */
+  border: 2px solid #ffcc00; /* Borde dorado brillante como tus botones */
+  border-top: 8px solid #703311; /* Detalle superior grueso en café oscuro para darle seriedad y estilo */
+  padding: 22px;
+  margin: 30px auto; /* Centra la caja y le da espacio arriba y abajo */
+  max-width: 1100px; /* Evita que la caja se estire demasiado a los lados */
+  border-radius: 8px; /* Bordes suavemente redondeados */
+  box-shadow: 0 4px 8px rgba(112, 51, 17, 0.08); /* Sombra sutil usando tu tono café */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia y legible */
+}
+
+/* --- Estilo para el texto interno --- */
+.warning-box p {
+  color: #3d1b08; /* Texto café oscuro, mucho más amigable que el negro puro */
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Separa el emoji del texto de forma ordenada */
+}
+
+/* --- Resaltado de palabras clave --- */
+.warning-box strong {
+  color: #703311; /* Resalta tus títulos con el café de tu marca */
+  font-size: 1.2rem;
+}
+
+/* ============================================================
+   📌 1. DEFINICIÓN DE LAS ANIMACIONES (@keyframes)
+   ============================================================ */
+
+/* Efecto para que los textos aparezcan subiendo suavemente */
+@keyframes aparecerSubiendo {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto de rebote infinito para la flecha de scroll */
+@keyframes rebotarFlecha {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* ============================================================
+   🚀 2. APLICACIÓN ESCALONADA A TUS CLASES EXISTENTES
+   ============================================================ */
+
+/* Tu título principal */
+.hero .oculto {
+  animation: aparecerSubiendo 0.8s ease-out forwards;
+}
+
+/* Tu subtítulo (aparece con 0.3 segundos de retraso) */
+.hero .subtitulo {
+  opacity: 0; /* Evita que parpadee antes de iniciar */
+  animation: aparecerSubiendo 0.8s ease-out 0.3s forwards;
+}
+
+/* Tu descripción (aparece con 0.6 segundos de retraso) */
+.hero .descripcion {
+  opacity: 0; /* Evita que parpadee antes de iniciar */
+  animation: aparecerSubiendo 0.8s ease-out 0.6s forwards;
+}
+
+/* Tu indicador de flecha (aparece al final y se queda rebotando) */
+.hero .scroll-indicador {
+  opacity: 0;
+  /* Aplica dos animaciones: una para aparecer y otra infinita para rebotar */
+  animation: 
+    aparecerSubiendo 0.8s ease-out 0.9s forwards,
+    rebotarFlecha 1.5s ease-in-out 1.7s infinite;
+}
+
+
+
 
