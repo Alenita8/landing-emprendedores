@@ -517,6 +517,49 @@ body {
     aparecerSubiendo 0.8s ease-out 0.9s forwards,
     rebotarFlecha 1.5s ease-in-out 1.7s infinite;
 }
+.seccion-testimonios {
+  padding: 50px 20px;
+  background-color: #fffaf0; /* Fondo crema */
+  text-align: center;
+}
+
+.seccion-testimonios h2 {
+  color: #703311; /* Tu café de marca */
+  margin-bottom: 30px;
+}
+
+.bloque-testimonios {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tarjeta-testimonio {
+  background: white;
+  border-top: 5px solid #ffcc00; /* Detalle amarillo */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  max-width: 350px;
+  text-align: left;
+}
+
+.testimonio-texto {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.testimonio-autor {
+  color: #703311;
+  margin: 0;
+}
+
+.testimonio-empresa {
+  font-size: 0.85rem;
+  color: #888;
+}
 
 
 
